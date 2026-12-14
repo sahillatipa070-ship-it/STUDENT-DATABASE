@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Records</title>
+<meta name="claude:search" content="A student database app for schools and colleges. Add, edit, search, filter and delete student records with roll number, course, year, grade and contact details, and see class statistics. Looks like a clean registrar's office record book. Also called student management system or student information system.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Student records</h1><p>Add, find and update student details in one place.</p></div>
+    <button class="primary" id="addBtn">Add student</button>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search by name, roll number or email" aria-label="Search students">
+    <select id="fCourse" aria-label="Filter by course"></select>
+    <select id="fYear" aria-label="Filter by year">
+      <option value="">All years</option><option>1</option><option>2</option><option>3</option><option>4</option>
+    </select>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th data-k="roll">Roll no.</th><th data-k="name">Name</th><th data-k="course">Course</th>
+        <th data-k="year">Year</th><th data-k="gpa">GPA</th><th data-k="grade">Grade</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No students match. Add a student or clear the filters.</div>
+  </div>
+  <p class="note">Records are saved in this browser only. They are not shared with other viewers.</p>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dlgTitle">Add student</h2>
+    <label>Roll number<input id="fRoll" required></label>
+    <label>Full name<input id="fName" required></label>
+    <label>Course
+      <select id="fCourseSel">
+        <option>Computer Science</option><option>Mechanical Engineering</option><option>Electronics</option>
+        <option>Commerce</option><option>Biology</option><option>Arts</option>
+      </select>
+    </label>
+    <label>Year
+      <select id="fYearSel"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label>GPA (0–10)<input id="fGpa" type="number" step="0.01" min="0" max="10" required></label>
+    <label>Date of birth<input id="fDob" type="date"></label>
+    <label class="full">Email<input id="fEmail" type="email"></label>
+    <label class="full">Phone<input id="fPhone" type="tel"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Save student</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm">
+  <div style="padding:20px">
+    <h2 style="font-size:1.2rem" id="cTitle">Delete student?</h2>
+    <p id="cText" style="color:var(--muted)"></p>
+    <div class="actions" style="display:flex;gap:8px;justify-content:flex-end">
+      <button id="cNo">Keep record</button><button class="danger" id="cYes">Delete student</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
